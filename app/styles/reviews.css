@@ -1,0 +1,128 @@
+.reviews-section {
+  border-top: 1px solid var(--line);
+}
+
+.featured-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.featured-cover-wrap {
+  min-height: 390px;
+  background: #40304c;
+}
+
+.featured-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+}
+
+.featured-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.featured-copy .review-meta {
+  color: var(--mint);
+}
+
+.featured-copy h3 {
+  margin: 14px 0 20px;
+  color: var(--paper-bright);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.featured-copy blockquote {
+  margin: 0 0 28px;
+  border-left: 3px solid var(--pink);
+  padding-left: 18px;
+  color: #eadfe8;
+  font-size: 1.02rem;
+}
+
+.featured-copy .inline-link {
+  color: var(--mint);
+}
+
+.featured-copy .inline-link:hover {
+  color: var(--paper-bright);
+}
+
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: 30px 88px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  min-height: 126px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-number {
+  align-self: start;
+  padding-top: 20px;
+  color: var(--pink-dark);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+}
+
+.review-thumb {
+  width: 88px;
+  height: 64px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--lilac);
+}
+
+.review-row-copy {
+  min-width: 0;
+}
+
+.review-row h3 {
+  overflow: hidden;
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-row p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.review-arrow {
+  color: var(--pink-dark);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.review-arrow:hover {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}

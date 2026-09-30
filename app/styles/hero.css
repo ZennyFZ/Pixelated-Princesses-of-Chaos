@@ -1,0 +1,147 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
+  align-items: center;
+  gap: clamp(42px, 6vw, 82px);
+  min-height: 610px;
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.meta-line,
+.review-meta {
+  margin: 0;
+  color: var(--pink-dark);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+}
+
+.hero h1 {
+  max-width: 680px;
+  margin: 18px 0 24px;
+  font-size: clamp(3.3rem, 6.6vw, 6.2rem);
+  font-weight: 750;
+  letter-spacing: -0.085em;
+  line-height: 0.92;
+}
+
+.hero h1 em {
+  color: var(--pink);
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.hero-deck {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.03rem, 1.4vw, 1.2rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.button {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  padding: 10px 17px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.button-primary {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: var(--paper-bright);
+}
+
+.button-primary:hover {
+  border-color: var(--pink-dark);
+  background: var(--pink-dark);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-secondary:hover {
+  border-color: var(--pink);
+  color: var(--pink-dark);
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.hero-note svg {
+  color: var(--pink);
+}
+
+.hero-art-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  transform: rotate(1.2deg);
+}
+
+.hero-art-frame::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid var(--white-line);
+  pointer-events: none;
+}
+
+.hero-art-frame picture,
+.hero-art-frame img {
+  width: 100%;
+}
+
+.hero-art-frame img {
+  aspect-ratio: 1.17;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.94;
+}
+
+.art-caption {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1;
+  border: 1px solid var(--white-line);
+  background: rgba(33, 23, 47, 0.86);
+  color: var(--paper-bright);
+  padding: 5px 9px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+}

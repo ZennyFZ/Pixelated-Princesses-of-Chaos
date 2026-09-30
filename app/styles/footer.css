@@ -1,0 +1,44 @@
+.site-footer {
+  background: var(--ink);
+  color: var(--paper-bright);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 34px;
+  padding-top: 42px;
+  padding-bottom: 34px;
+}
+
+.footer-brand .brand-mark {
+  border-color: var(--white-line);
+}
+
+.footer-brand strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.footer-brand p,
+.footer-bottom {
+  margin: 3px 0 0;
+  color: #cdbfce;
+  font-size: 0.8rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #eadfe8;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--white-line);
+  padding-top: 18px;
+}

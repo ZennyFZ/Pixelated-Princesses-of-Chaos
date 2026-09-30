@@ -1,10 +1,22 @@
 import * as cheerio from "cheerio";
-import axios from "axios";
+import type { Review } from "@/lib/reviews";
 
-export interface RecentReview {
-  text: string;
-  imgSrc: string | null;
-  imgAlt: string | null;
+function getHighResolutionImage(source: string | undefined) {
+  if (!source) return null;
+
+  const imageUrl = source.split("?")[0];
+  const smallHeader = "header_292x136.jpg";
+
+  if (!imageUrl.endsWith(smallHeader)) return imageUrl;
+
+  const hasAssetHash = /\/apps\/\d+\/[^/]+\/header_292x136\.jpg$/.test(
+    imageUrl,
+  );
+
+  return imageUrl.replace(
+    smallHeader,
+    hasAssetHash ? "header.jpg" : "capsule_616x353.jpg",
+  );
 }
 
 export async function GET() {
@@ -14,7 +26,7 @@ export async function GET() {
     const html = await response.text();
 
     const $ = cheerio.load(html);
-    const reviews: RecentReview[] = [];
+    const reviews: Review[] = [];
 
     $(".recommendation_desc").each((i, el) => {
       const text = $(el).text().trim();
@@ -26,7 +38,7 @@ export async function GET() {
 
       reviews.push({
         text,
-        imgSrc: img.attr("src") || null,
+        imgSrc: getHighResolutionImage(img.attr("src")),
         imgAlt: img.attr("alt") || null,
       });
     });
