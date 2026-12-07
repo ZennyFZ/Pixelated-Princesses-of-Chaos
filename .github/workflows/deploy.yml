@@ -94,7 +94,7 @@ jobs:
           done
           fail=0
           check() {
-            code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$BASE$1")
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$BASE$1" || true)
             echo "GET $1 -> HTTP $code"
             if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then fail=1; fi
           }
@@ -103,7 +103,7 @@ jobs:
           check "/_next/static/$(cd .next/static && find . -name '*.css' | head -n 1 | sed 's#^\./##')"
           check /robots.txt
           # /api/reviews calls the public Steam curator page; Steam flakiness must not fail the build.
-          code=$(curl -s -o "$RUNNER_TEMP/reviews.json" -w '%{http_code}' -m 30 "$BASE/api/reviews")
+          code=$(curl -s -o "$RUNNER_TEMP/reviews.json" -w '%{http_code}' -m 30 "$BASE/api/reviews" || true)
           echo "GET /api/reviews -> HTTP $code"
           if [ "$code" = "200" ]; then
             node -e 'const r=require(process.argv[1]); if(!Array.isArray(r)) process.exit(1); console.log("reviews:", r.length)' "$RUNNER_TEMP/reviews.json"
